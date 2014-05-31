@@ -11,9 +11,19 @@ Aggregation would the most common use case.  You don't have any infrastructure r
 It is another tool in your tool chest to enhance your productivity.  Use it where it fits but it is by no mean a single tool to solve all problems.
 
 ###How do you use it?###
+1. Download the compile module for your platform.
+2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  I developed it using MinGW version #.#.#.# on Windows 7.
 
 [[Railroad Grammar|Railroad-Grammar]]
 
-###Why was it done?###
-
-###Who am I?###
+###What is next to do?###
+The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
+* More enhancements.
+    * Directly read a compressed file.  The following are the formats being consider:
+        * gz
+        * bz2
+        * lzo
+* Statistical libraries.
+    * Port MadLib over.
+* Fork-out and implement ODBC for external connections.
+    * Write out to other destination.
