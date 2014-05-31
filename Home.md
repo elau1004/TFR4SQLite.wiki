@@ -1,7 +1,7 @@
 ##Welcome to the SQLite Text File Reader##
 
 ###What does it do?###
-It is a standalone utility that enables you to query text files using SQL.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like '*' and '?' to pattern match filenames.
+It is a standalone utility that enables you to query text files using SQL.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like '*' and '?' to pattern match filenames.  You can specify more complex parsing instruction beyond just spaces and line feed.
 
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too?
 
@@ -10,11 +10,20 @@ Aggregation would the most common use case.  You don't have any infrastructure r
 
 It is another tool in your tool chest to enhance your productivity.  Use it where it fits but it is by no mean a single tool to solve all problems.
 
-###How do you use it?###
-1. Download the compile module for your platform.
+###How do you install it?###
+1. Download the compiled module for your platform.
 2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  I developed it using MinGW version #.#.#.# on Windows 7.
 
+###How do you use it?###
+The following are the general steps:
+
+1. Invoke SQLite from your command prompt.
+2. Load the external module once.
+3. Create a virtual table using the loaded module.  The grammar is describe here:
 [[Railroad Grammar|Railroad-Grammar]]
+4. Write a SQL query against the table created in step #3.
+
+
 
 ###What is next to do?###
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
@@ -25,5 +34,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
         * lzo
 * Statistical libraries.
     * Port MadLib over.
-* Fork-out and implement ODBC for external connections.
+* Implement ODBC virtual tables for external connections.
     * Write out to other destination.
+* Distributed processing.
+    * Each processing node shall work on its own local data and send the results back to the queries client to amalgamate.
