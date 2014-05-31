@@ -1,3 +1,13 @@
-Welcome to the sqliteTFR wiki!
+#Welcome to the SQLite Text File Reader#
 
-[[Railroad Grammar|Railroad-Grammar]]  
+###What does it do?###
+
+###What is it for?###
+
+###How do you use it?###
+
+[[Railroad Grammar|Railroad-Grammar]]
+
+###Why was it done?###
+
+###Who am I?###
