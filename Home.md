@@ -6,22 +6,26 @@ It is a standalone utility that enables you to query text files using SQL.  It c
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too?
 
 ###What is it use for?###
-Aggregation would the most common use case.  You don't have any infrastructure ready or it is not economical to load up a database staging table to query the data.  Today machine generated data is abundant as in the log files to spew out every hour, 24 by 7.  If they are not stored in an enabling platform like Hadoop, you may have to write custom programs or scripts to analyze your data. 
+Aggregation would the most common use case.  You don't have any infrastructure ready/in-place or it is not economical to load up a database staging table to query the data.  It can be used as an alternate tool to validate the output generated using a different tool but consuming the same input data set. 
+
+Today machine generated data is abundant as in the log files to spew out every hour, 24 by 7.  If they are not stored in an enabling platform like Hadoop, you may have to write custom programs or scripts to analyze your data. 
 
 It is another tool in your tool chest to enhance your productivity.  Use it where it fits but it is by no mean a single tool to solve all problems.
 
 ###How do you install it?###
 1. Download the compiled module for your platform.
+    * Windows 7 32-bit
+    * Windows 7 64-bit
 2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  I developed it using MinGW version #.#.#.# on Windows 7.
 
 ###How do you use it?###
 The following are the general steps:
 
-1. Invoke SQLite from your command prompt.
-2. Load the external module once.
-3. Create a virtual table using the loaded module.  The grammar is describe here:
+1. Invoke SQLite from your command prompt.  See documentation here <http://www.sqlite.org/cli.html>:
+2. Load the external module once.  See documentation here <http://www.sqlite.org/loadext.html>:
+3. Create a virtual table using the loaded module.  The TFR module grammar is describe here:
 [[Railroad Grammar|Railroad-Grammar]]
-4. Write a SQL query against the table created in step #3.
+4. Write a SQL query against the table created in step #3.  See documentation here <http://www.sqlite.org/lang_select.html>:
 
 ###Are there more examples?###
 Yes and they are here.
