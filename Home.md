@@ -16,7 +16,7 @@ It is another tool in your tool chest to enhance your productivity.  Use it wher
 1. Download the compiled module for your platform.
     * Windows 7 32-bit
     * Windows 7 64-bit
-2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  I developed it using MinGW version #.#.#.# on Windows 7.
+2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The download page is here <http://www.sqlite.org/download.html>.
 
 ###How do you use it?###
 The following are the general steps:
@@ -26,6 +26,17 @@ The following are the general steps:
 3. Create a virtual table using the loaded module.  The TFR module grammar is describe here
 [[Railroad Grammar|Railroad-Grammar]].
 4. Write a SQL query against the table created in step #3.  See documentation here <http://www.sqlite.org/lang_select.html>.
+
+The following was capture from my terminal:
+```
+$ sqlite3
+SQLite version 3.8.4.3 2014-04-03 16:53:12
+Enter ".help" for usage hints.
+Connected to a transient in-memory database.
+Use ".open FILENAME" to reopen on a persistent database.
+sqlite> 
+sqlite> .load textfilereader.so 
+```
 
 ###Are there more examples?###
 Yes and they are here.
