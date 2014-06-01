@@ -1,13 +1,42 @@
 ##Examples##
 
 ###Basic###
-Contain a header on the line for the file.
+Contain **no** header line in the file.
+
+1. Tab `tab` delimitered file.
+
+>
+rec1_field1`tab`rec1_field2`tab`rec1_field3`LF`<br>
+rec2_field1`tab`rec2_field2`tab`rec2_field3`LF`<br>
+rec3_field1`tab`rec3_field2`tab`rec3_field3`LF`
+>
+
+2. Pipe `|` delimitered file.
+
+>
+rec1_field1`|`rec1_field2`|`rec1_field3`LF`<br>
+rec2_field1`|`rec2_field2`|`rec2_field3`LF`<br>
+rec3_field1`|`rec3_field2`|`rec3_field3`LF`
+>
+
+3. Space-Pipe-Space `space``|``space` delimitered file.
+
+>
+rec1_field1`space``|``space`rec1_field2`space``|``space`rec1_field3`LF`<br>
+rec2_field1`space``|``space`rec2_field2`space``|``space`rec2_field3`LF`<br>
+rec3_field1`space``|``space`rec3_field2`space``|``space`rec3_field3`LF`
+>
+
+4. Space `space` delimitered file.  Space is defined as the `space` or `tab` character.
+ 
+Contain **a** header line in the file.
 
 1. Tab `tab` delimitered file.
 2. Pipe `|` delimitered file.
 3. Space-Pipe-Space `space``|``space` delimitered file.
-3. Space `space` delimitered file.  Space is defined as the `space` or `tab` character.
+4. Space `space` delimitered file.  Space is defined as the `space` or `tab` character.
  
+
 ###Intermediate###
 
 ###Advance###
