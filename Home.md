@@ -13,15 +13,30 @@ Today machine generated data is abundant as in the log files to spew out every h
 It is just another tool for your tool chest.  Use it where it fits but it is by no mean a single tool to solve all problems.
 
 ###How do you install it?###
+There is nothing to install.  Either you download or build from my source code the external module and place it in directory you have access to.  You also need access to the SQLite folder for its header files or the its executable interactive shell.
+
 1. Download the compiled module for your platform.
-    * Windows 7 32-bit
-    * Windows 7 64-bit
+    * Just the external module:
+
+        | Operating System| 3.8.4.3     | 3.8.4.3  |
+        | --------------- |-------------| ---------|
+        | Windows 7 32-bit| textfilereader.dll|textfilereader.dll|
+        | Windows 7 64-bit| textfilereader.dll|textfilereader.dll|
+        | Mac OS          | textfilereader.so |textfilereader.so |
+
+    * SQLite shell with this module linked in:
+
+        | Operating System| 3.8.4.3     | 3.8.4.3  |
+        | --------------- |-------------| ---------|
+        | Windows 7 32-bit| sqlite3.exe|sqlite3.exe|
+        | Windows 7 64-bit| sqlite3.exe|sqlite3.exe|
+        | Mac OS          | sqlite3 |sqlite3 |
+
 2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The download page is here <http://www.sqlite.org/download.html>.
 The following was capture from my terminal:
 ```
 $ ls -g
 -rw-r--r--@ 1 staff   120647 Apr  4 00:21 shell.c
--rwxr-xr-x  1 staff   834228 May 13 23:46 sqlite3
 -rw-r--r--@ 1 staff  5175934 Apr  4 00:21 sqlite3.c
 -rw-r--r--@ 1 staff   355882 Apr  4 00:21 sqlite3.h
 -rw-r--r--@ 1 staff    26110 Apr  4 00:21 sqlite3ext.h
