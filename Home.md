@@ -1,12 +1,12 @@
 ##Welcome to the SQLite Text File Reader##
 
 ###What does it do?###
-It is a standalone utility that enables you to query text files using SQL.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like '*' and '?' to pattern match filenames.  You can specify more complex parsing instruction beyond just spaces and line feed.
+It is a standalone utility that enables you to query text files using SQL.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like `*` and `?` to pattern match filenames.  You can specify more complex parsing instruction beyond just spaces and line feed.
 
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too?
 
 ###What is it use for?###
-Aggregation would the most common use case.  You don't have any infrastructure ready/in-place or it is not economical to load up a database staging table to query the data.  It can be used as an alternate tool to validate the output generated using a different tool but consuming the same input data set. It can be a replacement for the import utility to import complex delimited file.  INSERT INTO ... SELECT ... construct can be used to load a local table.  See <http://www.sqlite.org/lang_insert.html>.
+Aggregation would the most common use case.  You don't have any infrastructure ready/in-place or it is not economical to load up a database staging table to query the data.  It can be used as an alternate tool to validate the output generated using a different tool but consuming the same input data set. It can be a replacement for the import utility to import complex delimited file.  INSERT INTO ... SELECT ... construct can be used to load a local SQLite table.  See <http://www.sqlite.org/lang_insert.html>.
 
 Today machine generated data is abundant as in the log files to spew out every hour, 24 by 7.  If they are not stored in an enabling platform like Hadoop, you may have to write custom programs or scripts to analyze your data. 
 
@@ -23,7 +23,7 @@ The following are the general steps:
 
 1. Invoke SQLite from your command prompt.  See documentation here <http://www.sqlite.org/cli.html>.
 2. Load the external module once.  See documentation here <http://www.sqlite.org/loadext.html>.
-3. Create a virtual table using the loaded module.  The TFR module grammar is describe here
+3. Create a virtual tables using the loaded module.  The TFR module grammar is describe here with
 [[Railroad Grammar|Railroad-Grammar]].
 4. Write a SQL query against the table created in step #3.  See documentation here <http://www.sqlite.org/lang_select.html>.
 Since your text files are not indexed, do not expect it to behave like an indexed table.
@@ -37,12 +37,13 @@ Connected to a transient in-memory database.
 Use ".open FILENAME" to reopen on a persistent database.
 sqlite> 
 sqlite> .load textfilereader.so 
+sqlite> create virtual table myVirtualTable using textfilereader.so (
 ```
 
-###Are there more examples?###
+###Where are the examples?###
 Yes and lots of them are [[here|Examples]].
 
-###What is next to do?###
+###What is left to do?###
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
 * More enhancements.
     * If a header is provided, it can be used to default the column names
@@ -50,6 +51,11 @@ The following are some ideas.  They may or may not be a continuation of this pro
         * gz
         * bz2
         * lzo
+    * Better handle text other than ASCII.
+        * UTF8, UTF16, UTF32
+        * Big and Little endian.
+            * Byte Order Marker (BOM)
+        * EBCDIC
 * Statistical libraries.
     * Port MadLib over.
 * Implement ODBC virtual tables for external connections.
@@ -57,5 +63,5 @@ The following are some ideas.  They may or may not be a continuation of this pro
 * Distributed processing.
     * Each processing node shall work on its own local data and send the results back to the queries client to amalgamate.
 
-##Who do I acknowledge?##
+###Who do I acknowledge?###
 I want to thank the SQLite team lead by Dr. Richard Hipp for developing and maintaining a wonderful tool for our industry.  I want to thank Jay A. Kreibich author of the book "Using SQLite" that provided me the guidance to write this external module having not touch the C language in 25 years.  I want to thank  past and present professional colleagues that inspired me to take on this endeavor.  Not to forget my family that absorb all my domestic tasks to free up time for me to write and debug code.  Love those memory leaks. :sweat_smile:
