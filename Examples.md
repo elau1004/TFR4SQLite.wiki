@@ -78,7 +78,7 @@ rec3Fld1Txt`tab`789`tab`78.9`LF`
           'path/to/your/file_*.txt'
           ,field1 TEXT
           ,field2 INT
-          ,field3 FLOAT
+          ,field3 REAL
     );
 
 Mix delimited file.
@@ -108,7 +108,7 @@ rec3Fld1`tab``space`789`space``|``space`78.9`tab`987`space``::``tab`rec3Fld5`LF`
           'path/to/your/file_*.txt'
           ,field1 TEXT  TERMINATED BY SPACES
           ,field2 INT   TERMINATED BY ' | '
-          ,field3 FLOAT TERMINATED BY '\t'
+          ,field3 REAL  TERMINATED BY '\t'
           ,field4 INT   TERMINATED BY ' ::\t'
           ,field5       TERMINATED BY '\n'
     ); 
@@ -124,7 +124,7 @@ rec3Fld1`tab``space`-1`tab``space`NA`LF`
           'path/to/your/file_*.txt'
           ,field1 TEXT
           ,field2 INT   CONVERT 'NA' TO '0' CONVERT '-1' TO '0'
-          ,field3 FLOAT CONVERT 'NA' TO '0'
+          ,field3 REAL  CONVERT 'NA' TO '0'
     ); 
 
 Contain **a** header line in the file.
