@@ -26,6 +26,7 @@ The following are the general steps:
 3. Create a virtual table using the loaded module.  The TFR module grammar is describe here
 [[Railroad Grammar|Railroad-Grammar]].
 4. Write a SQL query against the table created in step #3.  See documentation here <http://www.sqlite.org/lang_select.html>.
+Since your text files are not indexed, do not expect it to behave like an indexed table.
 
 The following was capture from my terminal:
 ```
