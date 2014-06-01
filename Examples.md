@@ -28,6 +28,13 @@ rec3_field1`space``|``space`rec3_field2`space``|``space`rec3_field3`LF`
 >
 
 4. Space `space` delimitered file.  Space is defined as the `space` or `tab` character.
+
+>
+rec1_field1`tab``space`rec1_field2`tab``space`rec1_field3`tab`rec1_field4`space`rec1_field5`LF`<br>
+rec2_field1`space``tab`rec2_field2`space``tab`rec2_field3`tab`rec2_field4`space`rec2_field5`LF`<br>
+rec3_field1`tab``space`rec3_field2`tab``space`rec3_field3`tab`rec3_field4`space`rec3_field5`LF`
+>
+
  
 Contain **a** header line in the file.
 
