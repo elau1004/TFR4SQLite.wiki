@@ -39,7 +39,7 @@ sqlite> .load textfilereader.so
 ```
 
 ###Are there more examples?###
-Yes and they are here.
+Yes and lots of them are [[here|Examples]].
 
 ###What is next to do?###
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
