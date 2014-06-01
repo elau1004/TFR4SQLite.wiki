@@ -10,7 +10,7 @@ Aggregation would the most common use case.  You don't have any infrastructure r
 
 Today machine generated data is abundant as in the log files to spew out every hour, 24 by 7.  If they are not stored in an enabling platform like Hadoop, you may have to write custom programs or scripts to analyze your data. 
 
-It is another tool in your tool chest to enhance your productivity.  Use it where it fits but it is by no mean a single tool to solve all problems.
+It is just another tool for your tool chest.  Use it where it fits but it is by no mean a single tool to solve all problems.
 
 ###How do you install it?###
 1. Download the compiled module for your platform.
