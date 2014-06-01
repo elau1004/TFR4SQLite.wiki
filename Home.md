@@ -41,7 +41,7 @@ sqlite> create virtual table myVirtualTable using textfilereader.so (
 ```
 
 ###Where are the examples?###
-Yes and lots of them are [[here|Examples]].
+They are over [[here|Examples]].
 
 ###What is left to do?###
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
