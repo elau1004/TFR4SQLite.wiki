@@ -48,18 +48,17 @@ The following are some ideas.  They may or may not be a continuation of this pro
 * More enhancements.
     * If a header is provided, it can be used to default the column names
     * Directly read a compressed file.  The following are the formats being consider:
-        * gz
-        * bz2
-        * lzo
+        * gz, bz2, lzo
     * Better handle text other than ASCII.
         * UTF8, UTF16, UTF32
         * Big and Little endian.
             * Byte Order Marker (BOM)
         * EBCDIC
 * Statistical libraries.
-    * Port MadLib over.
-* Implement ODBC virtual tables for external connections.
-    * Write out to other destination.
+    * Port [[MADlib|http://madlib.net]] or [[equivalent|https://code.google.com/p/blis/] over.
+* Implement other readers.
+    * ODBC reader.
+    * AVRO reader.
 * Distributed processing.
     * Each processing node shall work on its own local data and send the results back to the queries client to amalgamate.
 
