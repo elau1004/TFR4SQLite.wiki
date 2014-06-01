@@ -6,7 +6,7 @@ It is a standalone utility that enables you to query text files using SQL.  It c
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too?
 
 ###What is it use for?###
-Aggregation would the most common use case.  You don't have any infrastructure ready/in-place or it is not economical to load up a database staging table to query the data.  It can be used as an alternate tool to validate the output generated using a different tool but consuming the same input data set. 
+Aggregation would the most common use case.  You don't have any infrastructure ready/in-place or it is not economical to load up a database staging table to query the data.  It can be used as an alternate tool to validate the output generated using a different tool but consuming the same input data set. It can be a replacement for the import utility to import complex delimited file.  INSERT INTO ... SELECT ... construct can be used to load a local table.  See <http://www.sqlite.org/lang_insert.html>.
 
 Today machine generated data is abundant as in the log files to spew out every hour, 24 by 7.  If they are not stored in an enabling platform like Hadoop, you may have to write custom programs or scripts to analyze your data. 
 
