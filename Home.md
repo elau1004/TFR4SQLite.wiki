@@ -45,6 +45,7 @@ Yes and lots of them are [[here|Examples]].
 ###What is next to do?###
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
 * More enhancements.
+    * If a header is provided, it can be used to default the column names
     * Directly read a compressed file.  The following are the formats being consider:
         * gz
         * bz2
