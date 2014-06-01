@@ -18,6 +18,19 @@ It is just another tool for your tool chest.  Use it where it fits but it is by 
     * Windows 7 64-bit
 2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The download page is here <http://www.sqlite.org/download.html>.
 
+The following was capture from my terminal:
+```
+$ ls -g
+-rw-r--r--@ 1 staff   120647 Apr  4 00:21 shell.c
+-rwxr-xr-x  1 staff   834228 May 13 23:46 sqlite3
+-rw-r--r--@ 1 staff  5175934 Apr  4 00:21 sqlite3.c
+-rw-r--r--@ 1 staff   355882 Apr  4 00:21 sqlite3.h
+-rw-r--r--@ 1 staff    26110 Apr  4 00:21 sqlite3ext.h
+-rwxrwxrwx@ 1 staff   106500 May 31 10:43 textfilereader.c
+$ gcc -O2 -DSQLITE_THREADSAFE=0 shell.c sqlite3.c -ldl
+$ gcc -O2 -shared -o textfilereader.so textfilereader.c
+```
+
 ###How do you use it?###
 The following are the general steps:
 
