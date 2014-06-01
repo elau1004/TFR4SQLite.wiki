@@ -71,6 +71,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
 * Implement other readers.
     * ODBC reader.
     * AVRO reader.
+    * JSON reader.
 * Distributed processing.
     * Each processing node shall work on its own local data and send the results back to the queries client to amalgamate.
 
