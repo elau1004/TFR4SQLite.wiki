@@ -1,12 +1,12 @@
-##Welcome to the SQLite Text File Reader##
+##Welcome to the Text File Reader for SQLite##
 
 ###What does it do?###
-It is a standalone utility that enables you to query text files using SQL.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like `*` and `?` to pattern match filenames.  You can specify more complex parsing instruction beyond just spaces and line feed.
+It is a standalone utility that enables you to query text files using SQL.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match filenames.  You can specify complex parsing instruction beyond just spaces and line feed.
 
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too?
 
 ###What is it use for?###
-Aggregation would the most common use case.  You don't have any infrastructure ready/in-place or it is not economical to load up a database staging table to query the data.  It can be used as an alternate tool to validate the output generated using a different tool but consuming the same input data set. It can be a replacement for the import utility to import complex delimited file.  INSERT INTO ... SELECT ... construct can be used to load a local SQLite table.  See <http://www.sqlite.org/lang_insert.html>.
+Aggregation would be the most common use case.  You don't have any infrastructure ready/in-place or it is not economical to load up a database staging table to query the data.  It can be used as an alternate tool to validate the output generated using a different tool but consuming the same input data set. It can be a replacement for the import utility to import complex delimited file.  INSERT INTO ... SELECT ... construct can be used to load a local SQLite table.  See <http://www.sqlite.org/lang_insert.html>.
 
 Today machine generated data is abundant as in the log files to spew out every hour, 24 by 7.  If they are not stored in an enabling platform like Hadoop, you may have to write custom programs or scripts to analyze your data. 
 
@@ -41,6 +41,7 @@ $ ls -g
 -rw-r--r--@ 1 staff   355882 Apr  4 00:21 sqlite3.h
 -rw-r--r--@ 1 staff    26110 Apr  4 00:21 sqlite3ext.h
 -rw-r--r--@ 1 staff   106500 May 31 10:43 textfilereader.c
+$
 $ gcc -O2 -DSQLITE_THREADSAFE=0 shell.c sqlite3.c -ldl
 $ gcc -O2 -shared -o textfilereader.so textfilereader.c
 ```
@@ -53,7 +54,7 @@ The following are the general steps:
 3. Create a virtual tables using the loaded module.  The TFR module grammar is describe here with
 [[Railroad Grammar|Railroad-Grammar]].
 4. Write a SQL query against the table created in step #3.  See documentation here <http://www.sqlite.org/lang_select.html>.
-Since your text files are not indexed, do not expect it to behave like an indexed table.
+Since your text files have no indices, do not expect it to behave like an indexed table.
 
 The following was capture from my terminal:
 ```
@@ -73,7 +74,7 @@ They are over [[here|Examples]].
 ###What is left to do?###
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
 * More enhancements.
-    * If a header is provided, it can be used to default the column names
+    * If a header is provided in the first line of the data file, it can be used to default the column names
     * Directly read a compressed file.  The following are the formats being consider:
         * gz, bz2, lzo
     * Better handle text other than ASCII.
@@ -81,6 +82,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
         * Big and Little endian.
             * Byte Order Marker (BOM)
         * EBCDIC
+* Learn and convert to use the [[lemon parser|http://www.hwaci.com/sw/lemon/]].
 * Statistical libraries.
     * Port [[MADlib|http://madlib.net]] or [[equivalent|https://code.google.com/p/blis/] over.
 * Implement other readers.
@@ -89,6 +91,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
     * JSON reader.
 * Distributed processing.
     * Each processing node shall work on its own local data and send the results back to the queries client to amalgamate.
+        * [[FastFlow|http://calvados.di.unipi.it/dokuwiki/doku.php?id=ffnamespace:about]]
 
 ###Who do I acknowledge?###
 I want to thank the SQLite team lead by Dr. Richard Hipp for developing and maintaining a wonderful tool for our industry.  I want to thank Jay A. Kreibich author of the book "Using SQLite" that provided me the guidance to write this external module having not touch the C language in 25 years.  I want to thank  past and present professional colleagues that inspired me to take on this endeavor.  Not to forget my family that absorb all my domestic duties to free up time for me to write and debug code.  Love those memory leaks. :sweat_smile:
