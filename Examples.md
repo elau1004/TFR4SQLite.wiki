@@ -180,3 +180,55 @@ rec2Fld1`tab`&lt;rec2`tab`Fld3&gt;`tab`"rec2`tab`Fld3"`LF`<br>
           ,field2 TEXT  ENCLOSED BY '<' AND '>'
           ,field3 TEXT  ENCLOSED BY '"'
     ); 
+
+Omit initial lines in the file.
+>
+G.1) Skip 2 header lines.
+>>
+~~HDR1Col1`tab`HDR1Col2`tab`HDR1Col3`LF`~~<br>
+~~HDR2Col1`tab`HDR2Col2`tab`HDR2Col3`LF`~~<br>
+rec1Col1`tab`rec1Col2`tab`rec1Col3`LF`<br>
+rec2Col1`tab`rec2Col2`tab`rec2Col3`LF`<br>
+rec3Col1`tab`rec2Col2`tab`rec3Col3`LF`
+>>
+Each file contain 2 header lines that need to be skipped.
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+          'path/to/your/file_*.txt'  HEADER 2 PERFILE
+          ,field1
+          ,field2
+          ,field3
+    ); 
+>>
+The first file contain 2 header lines that need to be skipped for the entire data set.
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+          'path/to/your/file_*.txt'  HEADER 2 DATASET
+          ,field1
+          ,field2
+          ,field3
+    ); 
+>
+G.2) Skip 2 data lines.
+>>
+~~rec1Col1`tab`rec1Col2`tab`rec1Col3`LF`~~<br>
+~~rec2Col1`tab`rec2Col2`tab`rec2Col3`LF`~~<br>
+rec3Col1`tab`rec2Col2`tab`rec3Col3`LF`
+>>
+Each file contain 2 data lines that need to be skipped.
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+          'path/to/your/file_*.txt'  SKIP 2 PERFILE
+          ,field1
+          ,field2
+          ,field3
+    ); 
+>>
+The first file contain 2 data lines that need to be skipped for the entire data set.
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+          'path/to/your/file_*.txt'  SKIP 2 DATASET
+          ,field1
+          ,field2
+          ,field3
+    ); 
