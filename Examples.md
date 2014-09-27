@@ -155,8 +155,8 @@ Contain **no** header line in the file.
 >
 E.1) Fixed position record.
 >>
-ab_123_e_4.5<br>
-gh_678_k_9.0
+ab_123_e_4.5`LF`<br>
+gh_678_k_9.0`LF`
 >>
     CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
           'path/to/your/file_*.txt'
@@ -171,11 +171,12 @@ Contain **no** header line in the file.
 >
 F.1) Data enclosed and contain field delimiter that is not intended to be interpreted as a field delimiter.
 >>
-rec1Fld1`tab`&lt;rec1`tab`Fld3&gt;`tab`rec1Fld3`LF`<br>
+rec1Fld1`tab`&lt;rec1`tab`Fld3&gt;`tab`"rec1`tab`Fld3"`LF`<br>
+rec2Fld1`tab`&lt;rec2`tab`Fld3&gt;`tab`"rec2`tab`Fld3"`LF`<br>
 >>
     CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
           'path/to/your/file_*.txt'
           ,field1 TEXT
-          ,field2 TEXT  ENCLOSED '<' AND '>'
-          ,field3 TEXT
+          ,field2 TEXT  ENCLOSED BY '<' AND '>'
+          ,field3 TEXT  ENCLOSED BY '"'
     ); 
