@@ -12,6 +12,8 @@ Today machine generated data is abundant as in the log files to spew out every h
 
 It is just another tool for your tool chest.  Use it where it fits but it is by no mean a single tool to solve all problems.
 
+###How is it done?###
+SQLite provide the SQL engine for you to describe your query.  This project provide the low level parser of your text data via an [[external module|http://sqlite.org/loadext.html]] that SQLite calls to get rows for its query engine.
 ###How do you install it?###
 There is nothing to install.  Either you download or build from my source code the external module and place it in directory you have access to.  You also need access to the SQLite folder for its header files or the its executable interactive shell.
 
