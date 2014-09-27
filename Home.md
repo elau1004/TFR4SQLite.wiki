@@ -35,7 +35,7 @@ There is nothing to install.  Either you download a pre-compiled binary or build
         | Windows 7 64-bit| sqlite3.exe|sqlite3.exe|
         | Mac OS          | sqlite3 |sqlite3 |
 
-2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The download page is here <http://www.sqlite.org/download.html>.
+2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The download page is [[here|http://www.sqlite.org/download.html]].
 The following was capture from my terminal:
 ```
 $ ls -g
