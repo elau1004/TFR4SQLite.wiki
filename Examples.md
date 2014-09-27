@@ -168,11 +168,11 @@ gh_678_k_9.0`LF`
 
 ##Advance##
 Contain **no** header line in the file.
->
-F.1) Data enclosed and contain field delimiter that is not intended to be interpreted as a field delimiter.
 >>
 rec1Fld1`tab`&lt;rec1`tab`Fld3&gt;`tab`"rec1`tab`Fld3"`LF`<br>
 rec2Fld1`tab`&lt;rec2`tab`Fld3&gt;`tab`"rec2`tab`Fld3"`LF`<br>
+>>
+F.1) Data enclosed and contain field delimiter that is not intended to be interpreted as a field delimiter.
 >>
     CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
           'path/to/your/file_*.txt'
@@ -180,8 +180,26 @@ rec2Fld1`tab`&lt;rec2`tab`Fld3&gt;`tab`"rec2`tab`Fld3"`LF`<br>
           ,field2 TEXT  ENCLOSED BY '<' AND '>'
           ,field3 TEXT  ENCLOSED BY '"'
     ); 
+>>
+F.2) Ignore fields in the file.  These fields will not be available to be queried implicit or explicit.
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+          'path/to/your/file_*.txt'
+          ,field1 TEXT
+          ,field2 TEXT  IGNORE
+          ,field3 TEXT  ENCLOSED BY '"'
+    ); 
+>>
+F.3) Hide fields in the file.  These fields will not be available to be queried implicit but is available explicitly.
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+          'path/to/your/file_*.txt'
+          ,field1 TEXT
+          ,field2 TEXT  HIDDEN
+          ,field3 TEXT  ENCLOSED BY '"'
+    ); 
 
-Omit initial lines in the file.
+Omit beginning lines in the file.
 >
 G.1) Skip 2 header lines.
 >>
