@@ -1,7 +1,7 @@
 ##Welcome to the Text File Reader for SQLite##
 
 ###What does it do?###
-It is a standalone utility that enables you to query text files using SQL.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match filenames.  You can specify complex parsing instruction beyond just spaces and line feed. Some use cases are over [[here|Examples]].
+It is a standalone utility that enables you to query text files using SQL.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match filenames.  You can specify complex parsing instruction beyond just tabs and line feed. Some use cases are over [[here|Examples]].
 
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too?
 
