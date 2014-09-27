@@ -18,7 +18,7 @@ rec3Fld1`tab``tab`rec3Fld2`space``space`rec3Fld3`LF`
     );
 >>>
 >
-An important SQLite concept called "type affinity" which is documented here <http://www.sqlite.org/datatype3.html#affinity>.  Even though the fields are defaulted to `TEXT`, you  can still aggregate the numeric value for the field.
+An important SQLite concept called "type affinity" which is documented [[here|http://www.sqlite.org/datatype3.html#affinity]].  Even though the fields are defaulted to `TEXT`, you  can still aggregate the numeric value for the field.  It behave more like a spreadsheet.
 
 2) Field delimiters are specified for formality.
 >>>
