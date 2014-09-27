@@ -150,15 +150,32 @@ rec1Fld1`tab`%7CE%3D%7B%5B`tab`&amp;nbsp; &amp;quot; &amp;apos; &amp;amp; &amp;l
           ,field3 TEXT  ENCODING ENTITY
     ); 
 
+##Intermediate##
+Contain **no** header line in the file.
+>
+E.1) Fixed position record.
+>>
+ab_123_e_4.5<br>
+gh_678_k_9.0
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+          'path/to/your/file_*.txt'
+          ,field1 TEXT  POSITION(1:3)
+          ,field2 INT   POSITION(4:6)
+          ,field3 REAL  POSITION(10:12)
+    ); 
+
+
 ##Advance##
 Contain **no** header line in the file.
-A.1) Data enclosed and contain field delimiter.
+>
+F.1) Data enclosed and contain field delimiter that is not intended to be interpreted as a field delimiter.
 >>
 rec1Fld1`tab`&lt;rec1`tab`Fld3&gt;`tab`rec1Fld3`LF`<br>
 >>
     CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
           'path/to/your/file_*.txt'
           ,field1 TEXT
-          ,field2 TEXT  ENCLOSED BY "&lt;" AND '&gt;'
+          ,field2 TEXT  ENCLOSED '<' AND '>'
           ,field3 TEXT
     ); 
