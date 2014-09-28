@@ -1,7 +1,7 @@
 ##Welcome to the Text File Reader for SQLite##
 
 ###What does it do?###
-It is a plugin module that enables SQLite as a standalone utility to query structured text files using SQL.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match file names.  You can specify complex parsing instruction beyond just tabs and line feed. Some use cases are over [[here|Examples]].
+It is a plugin module that enables SQLite as a standalone utility to query structured text files using its own SQL engine.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match file that are of interest to you.  You can specify complex parsing instruction beyond just tabs and line feed. Some use cases are over [[here|Examples]].
 
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too but without the heavy infra-structure requirement of a traditional RDMS or Hadoop?
 
@@ -21,19 +21,19 @@ There is nothing to install.  Either you download a pre-compiled binary or build
 1. Download the compiled module for your platform.
     * Just the external module:
 
-        | Operating System| 3.8.4.3     | 3.8.4.3  |
+        | Operating System| 3.8.4.3     | 3.8.6.0  |
         | --------------- |-------------| ---------|
-        | Windows 7 32-bit| textfilereader.dll|textfilereader.dll|
-        | Windows 7 64-bit| textfilereader.dll|textfilereader.dll|
-        | Mac OS          | textfilereader.so |textfilereader.so |
+        | Windows 7 32-bit| **TBD** | **TBD** |
+        | Windows 7 64-bit| **TBD** | **TBD** |
+        | Mac OS          | **TBD** | **TBD** |
 
     * SQLite shell with this module linked in:
 
-        | Operating System| 3.8.4.3     | 3.8.4.3  |
+        | Operating System| 3.8.4.3     | 3.8.6.0  |
         | --------------- |-------------| ---------|
-        | Windows 7 32-bit| sqlite3.exe|sqlite3.exe|
-        | Windows 7 64-bit| sqlite3.exe|sqlite3.exe|
-        | Mac OS          | sqlite3 |sqlite3 |
+        | Windows 7 32-bit| **TBD** | **TBD** |
+        | Windows 7 64-bit| **TBD** | **TBD** |
+        | Mac OS          | **TBD** | **TBD** |
 
 2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The download page is [[here|http://www.sqlite.org/download.html]].
 The following was capture from my terminal:
@@ -54,7 +54,7 @@ The following are the general steps:
 
 1. Invoke SQLite from your command prompt.  See documentation [[here|http://www.sqlite.org/cli.html]].
 2. Load the external module once.  See documentation [[here|http://www.sqlite.org/loadext.html]].
-3. Create a virtual tables using the loaded module.  The TFR module grammar is describe here with
+3. Create a [[virtual table|http://www.sqlite.org/lang_createvtab.html]] using the loaded module.  The TFR module grammar is describe here with
 [[Railroad Grammar|Railroad-Grammar]].
 4. Write a [[SQL query|http://sqlite.org/lang_select.html]] against the table created in step #3.  See documentation [[here|http://www.sqlite.org/lang_select.html]].
 Since your text files have no indices, do not expect it to behave like an indexed table.
