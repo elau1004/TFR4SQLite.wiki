@@ -13,7 +13,7 @@ Today machine generated data is abundant as in the log files that are spewing ou
 This is just another tool for your tool chest.  Use it where it fits but it is by no mean a single tool to solve all problems.
 
 ###How is it done?###
-SQLite provide the SQL engine to execute your query.  You can download it from [[here|http://sqlite.org/download.html]].  This project provide the low level parser for your text data via an [[external module|http://sqlite.org/loadext.html]] that SQLite calls to get rows for its query engine.
+SQLite provide the SQL engine to execute your query.  You can download it from [[here|http://sqlite.org/download.html]].  This project provide the low level parser for your text data via an [[extension module|http://sqlite.org/loadext.html]] that SQLite calls to get rows for its query engine.
 
 ###How do you install it?###
 There is nothing to install.  Either you download a pre-compiled binary or build from the source code and place it in directory you have access to.  You also need access to the SQLite folder for its header files or the its executable interactive shell.
