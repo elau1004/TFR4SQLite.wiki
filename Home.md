@@ -54,7 +54,7 @@ The following are the general steps:
 
 1. Invoke SQLite from your command prompt.  See documentation [[here|http://www.sqlite.org/cli.html]].
 2. Load the external module once.  See documentation [[here|http://www.sqlite.org/loadext.html]].
-3. Create a [[virtual table|http://www.sqlite.org/lang_createvtab.html]] using the loaded module.  The TFR module grammar is describe here with [Railroad Diagram](https://elau1004.github.io/TFR4SQLite/doc/TFRRailRoadDiagram.pdf).
+3. Create a [[virtual table|http://www.sqlite.org/lang_createvtab.html]] using the loaded module.  The TFR module grammar is describe here with **[Railroad Diagram](https://elau1004.github.io/TFR4SQLite/doc/TFRRailRoadDiagram.pdf)**.
 4. Write a [[SQL query|http://sqlite.org/lang_select.html]] against the table created in step #3.  See documentation [[here|http://www.sqlite.org/lang_select.html]].
 Since your text files have no indices, do not expect it to behave like an indexed table.
 
