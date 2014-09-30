@@ -18,7 +18,7 @@ SQLite provide the SQL engine to execute your query.  You can download it from [
 ###How do you install it?###
 There is **nothing** to install.  Either you download a pre-compiled binary or build from the source code and place it in directory you have access to.  You also need access to the SQLite folder for its header files or the its executable interactive shell.
 
-1. Download the compiled module for your platform.
+1. Download the compiled module for your platform.  This module is developed under MinGW and GCC version 4.8.1.
     * Just the external module:
 
         | Operating System| 3.8.4.3     | 3.8.6.0  |
