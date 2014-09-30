@@ -1,4 +1,3 @@
-#Examples#
 ##Basic##
 Contain **no** header line in the file.
 >
