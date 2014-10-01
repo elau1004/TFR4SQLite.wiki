@@ -18,22 +18,15 @@ SQLite provide the SQL engine to execute your query.  You can download it from [
 ###How do you install it?###
 There is **nothing** to install.  Either you download a pre-compiled binary or build from the source code and place it in directory you have access to.  You also need access to the SQLite folder for its header files or the its executable interactive shell.
 
-1. Download the compiled module for your platform.  This module is developed under MinGW and GCC version 4.8.1.  Other combination of environment and compiler version have yet to be tested.
-    * Just the external module:
+1. Click of the MD5 link to download the compiled extension module for your platform.  This module is developed under MinGW and GCC version 4.8.1.  Other combination of environment and compiler version have yet to be tested.
 
-        | Operating System| 3.8.4.3     | 3.8.6.0  |
-        | --------------- |-------------| ---------|
-        | Windows 7 32-bit| [3.8.4.3 32bit](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr.dll) | **TBD** |
-        | Windows 7 64-bit| **TBD** | **TBD** |
-        | Mac OS          | **TBD** | **TBD** |
 
-    * SQLite shell with this module linked in:
+| SQLite Ver | Windows 7 32bit                    | Windows 7 64bit | Mac OS |
+| ---------- | ---------------------------------- | --------------- | ------ |
+| 3.8.4.3    | [6f10ee2b86ed96f908a0e15983d66559](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr.dll) | | |
+| 3.8.6.0    | [6f10ee2b86ed96f908a0e15983d66559](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr.dll) | | |
+     
 
-        | Operating System| 3.8.4.3     | 3.8.6.0  |
-        | --------------- |-------------| ---------|
-        | Windows 7 32-bit| **TBD** | **TBD** |
-        | Windows 7 64-bit| **TBD** | **TBD** |
-        | Mac OS          | **TBD** | **TBD** |
 
 2. If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The download page is [[here|http://www.sqlite.org/download.html]].
 The following was capture from my terminal:
