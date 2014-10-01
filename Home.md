@@ -21,10 +21,10 @@ There is **nothing** to install.  Either you download a pre-compiled binary or b
 1. Click of the MD5 link to download the compiled extension module for your platform.  This module is developed under MinGW and GCC version 4.8.1.  Other combination of environment and compiler version have yet to be tested.
 
 
-| SQLite Ver | Windows 7 32bit                    | Windows 7 64bit | Mac OS |
-| ---------- | ---------------------------------- | --------------- | ------ |
-| 3.8.4.3    | [6f10ee2b86ed96f908a0e15983d66559](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr.dll) | | |
-| 3.8.6.0    | [6f10ee2b86ed96f908a0e15983d66559](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr.dll) | | |
+| SQLite  | Windows 7 32-bit                   | Windows 7 64-bit | Mac OS 64-bit |
+| ------- | ---------------------------------- | --------------- | ------ |
+| 3.8.4.3 | [b57c9e35088a73060d960477121dad6a](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr32.dll) | | |
+| 3.8.6.0 |  | | |
      
 
 
@@ -39,7 +39,7 @@ $ ls -g
 -rw-r--r--@ 1 staff   106500 May 31 10:43 textfilereader.c
 $
 $ gcc -O2 -DSQLITE_THREADSAFE=0 shell.c sqlite3.c -ldl
-$ gcc -O2 -shared -o textfilereader.so textfilereader.c
+$ gcc -O2 -shared -o tfr.dll  tfr.c
 ```
 
 ###How do you use it?###
@@ -59,8 +59,8 @@ Enter ".help" for usage hints.
 Connected to a transient in-memory database.
 Use ".open FILENAME" to reopen on a persistent database.
 sqlite> 
-sqlite> .load tfr.so 
-sqlite> create virtual table myVirtualTable using tfr.so (
+sqlite> .load tfr.dll 
+sqlite> CREATE VIRTUAL TABLE  myVirtualTable  USING  tfr (
 ```
 
 ###Where are the examples?###
