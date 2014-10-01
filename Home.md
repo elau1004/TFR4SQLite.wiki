@@ -14,7 +14,14 @@ This is just another tool for your tool chest.  Use it where it fits but it is b
 
 ###How is it done?###
 SQLite provide the SQL engine to execute your query.  You can download it from [[here|http://sqlite.org/download.html]].  This project provide the low level parser for your text data via an [[extension module|http://sqlite.org/loadext.html]] that SQLite calls to get rows for its query engine.
-
+```
+$ gcc --version
+Configured with: --prefix=/Library/Developer/CommandLineTools/usr --with-gxx-include-dir=/usr/include/c++/4.2.1
+Apple LLVM version 6.0 (clang-600.0.51) (based on LLVM 3.5svn)
+Target: x86_64-apple-darwin13.2.0
+Thread model: posix
+$
+```
 ###How do you install it?###
 There is **nothing** to install.  Either you download a pre-compiled binary or build from the source code and place it in directory you have access to.  You also need access to the SQLite folder for its header files or the its executable interactive shell.
 
@@ -22,7 +29,6 @@ Click of the **MD5** link below to download the compiled extension module for yo
 
 | SQLite  | Windows 7 32-bit                   | Windows 7 64-bit | Mac OS 64-bit |
 | ------- | ---------------------------------- | ---------------- | ------ |
-| 3.7.13  | N/A                                | N/A              | TBD |
 | 3.8.4.3 | [b57c9e35088a73060d960477121dad6a](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr32.dll) | | TBD |
 | 3.8.6.0 | [f3ddbb079939cd14ef5bdbc74c56b845](https://elau1004.github.io/TFR4SQLite/src/build/3080600/tfr32.dll) | | TDB |
      
