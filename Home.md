@@ -23,7 +23,7 @@ There is **nothing** to install.  Either you download a pre-compiled binary or b
 
         | Operating System| 3.8.4.3     | 3.8.6.0  |
         | --------------- |-------------| ---------|
-        | Windows 7 32-bit| **TBD** | **TBD** |
+        | Windows 7 32-bit| https://elau1004.github.io/TFR4SQLite/tree/gh-pages/src/build/3080403<br> | **TBD** |
         | Windows 7 64-bit| **TBD** | **TBD** |
         | Mac OS          | **TBD** | **TBD** |
 
