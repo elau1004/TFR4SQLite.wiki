@@ -36,7 +36,7 @@ $ ls -g
 -rw-r--r--@ 1 staff  5175934 Apr  4 00:21 sqlite3.c
 -rw-r--r--@ 1 staff   355882 Apr  4 00:21 sqlite3.h
 -rw-r--r--@ 1 staff    26110 Apr  4 00:21 sqlite3ext.h
--rw-r--r--@ 1 staff   106500 May 31 10:43 textfilereader.c
+-rw-r--r--@ 1 staff   106500 May 31 10:43 tfr.c
 $
 $ gcc -O2 -DSQLITE_THREADSAFE=0 shell.c sqlite3.c -ldl
 $ gcc -O2 -shared -o tfr.dll  tfr.c
