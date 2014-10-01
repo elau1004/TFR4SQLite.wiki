@@ -21,9 +21,10 @@ There is **nothing** to install.  Either you download a pre-compiled binary or b
 Click of the **MD5** link below to download the compiled extension module for your platform.  This module is developed under MinGW and GCC version 4.8.1.  Other combination of environment and compiler version have yet to be tested.
 
 | SQLite  | Windows 7 32-bit                   | Windows 7 64-bit | Mac OS 64-bit |
-| ------- | ---------------------------------- | --------------- | ------ |
-| 3.8.4.3 | [b57c9e35088a73060d960477121dad6a](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr32.dll) | | |
-| 3.8.6.0 | [f3ddbb079939cd14ef5bdbc74c56b845](https://elau1004.github.io/TFR4SQLite/src/build/3080600/tfr32.dll) | | |
+| ------- | ---------------------------------- | ---------------- | ------ |
+| 3.7.13  | N/A                                | N/A              | TBD |
+| 3.8.4.3 | [b57c9e35088a73060d960477121dad6a](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr32.dll) | | TBD |
+| 3.8.6.0 | [f3ddbb079939cd14ef5bdbc74c56b845](https://elau1004.github.io/TFR4SQLite/src/build/3080600/tfr32.dll) | | TDB |
      
 If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The SQLite download page is [[here|http://www.sqlite.org/download.html]].
 The following was capture from my terminal:
