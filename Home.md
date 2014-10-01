@@ -56,7 +56,7 @@ Enter ".help" for usage hints.
 Connected to a transient in-memory database.
 Use ".open FILENAME" to reopen on a persistent database.
 sqlite> 
-sqlite> .load tfr.dll 
+sqlite> .load  tfr.dll 
 sqlite> CREATE VIRTUAL TABLE  myVirtualTable  USING  tfr (
 ```
 
