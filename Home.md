@@ -70,6 +70,34 @@ sqlite> CREATE VIRTUAL TABLE  myVirtualTable  USING  tfr (
 ###Where are the examples?###
 They are over [[here|Examples]].
 
+###Is there a catalog?"""
+These tables you will be creating are virtual.  If you start up SQLite as an in-memory database there is no where to store you table definition.  However, you can use an "init" file to save your definition just like a catalog.  The following is the "init" file I used for the above examples:
+```
+.explain    OFF
+.header     ON
+.mode       column
+.nullvalue "(null)"
+.separator " | "
+
+.load    tfr.dll
+
+.print
+.print  'Defining fileTxtListingTxt table ...'
+CREATE   VIRTUAL  TABLE    fileTxtListingTxt  USING   tfr(
+        './dataSetDir/impressionVarListing.txt'
+         --
+        ,permission
+        ,userID
+        ,userName
+        ,groupName
+        ,fileSize
+        ,fileMonth
+        ,fileDOM
+        ,fileHHMM
+        ,fileName
+);
+```
+
 ###What is left to do?###
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
 * More enhancements.
