@@ -82,19 +82,12 @@ These tables you will be creating are virtual.  If you start up SQLite as an in-
 .load    tfr.dll
 
 .print
-.print  'Defining fileTxtListingTxt table ...'
-CREATE   VIRTUAL  TABLE    fileTxtListingTxt  USING   tfr(
-        './dataSetDir/impressionVarListing.txt'
-         --
-        ,permission
-        ,userID
-        ,userName
-        ,groupName
-        ,fileSize
-        ,fileMonth
-        ,fileDOM
-        ,fileHHMM
-        ,fileName
+.print  'Defining myVirtualTable table ...'
+CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
+      'path/to/your/file_*.txt'
+      ,field1
+      ,field2
+      ,field3
 );
 ```
 
