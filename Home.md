@@ -70,8 +70,8 @@ sqlite> CREATE VIRTUAL TABLE  myVirtualTable  USING  tfr (
 ###Where are the examples?###
 They are over [[here|Examples]].
 
-###Is there a catalog?"""
-These tables you will be creating are virtual.  If you start up SQLite as an in-memory database there is no where to store you table definition.  However, you can use an "init" file to save your definition just like a catalog.  The following is the "init" file I used for the above examples:
+###Is there a catalog?###
+These tables you will be creating are virtual.  If you start up SQLite as an in-memory database there is no where to store your table definition.  However, you can use an "init" file to save your definition just like a catalog.  The following is the "init" file using SQLite [[special shell command|http://www.sqlite.org/cli.html]]:
 ```
 .explain    OFF
 .header     ON
@@ -89,6 +89,10 @@ CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
       ,field2
       ,field3
 );
+```
+You would start your session using the "-init" option as follows:
+```
+sqlite3 -init sqlite3.init
 ```
 
 ###What is left to do?###
