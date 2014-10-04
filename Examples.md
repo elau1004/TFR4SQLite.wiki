@@ -9,7 +9,7 @@ rec3Fld1`tab``tab`rec3Fld2`space``space`rec3Fld3`LF`
 >>>
 1) Minimum column specification.  Fields are separated by whitespace and record terminated by line feed. Columns are defaulted to `TEXT` data type.
 >>>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1
           ,field2
@@ -21,7 +21,7 @@ An important SQLite concept called "type affinity" which is documented [[here|ht
 
 2) Field delimiters are specified for formality.
 >>>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TERMINATED BY SPACES
           ,field2 TERMINATED BY SPACES
@@ -30,7 +30,7 @@ An important SQLite concept called "type affinity" which is documented [[here|ht
 >>>
 3) Field data type are specified for formality.
 >>>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT
           ,field2 INT
@@ -39,7 +39,7 @@ An important SQLite concept called "type affinity" which is documented [[here|ht
 >>>
 4) Both field delimiter and data type are specified for formality.
 >>>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT TERMINATED BY SPACES
           ,field2 INT  TERMINATED BY SPACES
@@ -52,7 +52,7 @@ rec1Fld1`tab`rec1Fld2`tab`rec1Fld3`LF`<br>
 rec2Fld1`tab`rec2Fld2`tab`rec2Fld3`LF`<br>
 rec3Fld1`tab`rec3Fld2`tab`rec3Fld3`LF`
 >>>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TERMINATED BY '\t'
           ,field2 TERMINATED BY '\t'
@@ -65,7 +65,7 @@ rec1Fld1`|`rec1Fld2`|`rec1Fld3`LF`<br>
 rec2Fld1`|`rec2Fld2`|`rec2Fld3`LF`<br>
 rec3Fld1`|`rec3Fld2`|`rec3Fld3`LF`
 >>>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TERMINATED BY '|'
           ,field2 TERMINATED BY '|'
@@ -78,7 +78,7 @@ rec1Fld1`space``|``space`rec1Fld2`space``|``space`rec1Fld3`LF`<br>
 rec2Fld1`space``|``space`rec2Fld2`space``|``space`rec2Fld3`LF`<br>
 rec3Fld1`space``|``space`rec3Fld2`space``|``space`rec3Fld3`LF`
 >>>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TERMINATED BY ' | '
           ,field2 TERMINATED BY ' | '
@@ -91,7 +91,7 @@ rec1Fld1`tab``space`rec1Fld2`space``|``space`rec1Fld3`tab`rec1Fld4`space``::`rec
 rec2Fld1`space``tab`rec2Fld2`space``|``space`rec2Fld3`tab`rec2Fld4`space``::`rec2Fld5`LF`<br>
 rec3Fld1`tab``space`rec3Fld2`space``|``space`rec3Fld3`tab`rec3Fld4`space``::`rec3Fld5`LF`
 >>>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TERMINATED BY SPACES
           ,field2 TERMINATED BY ' | '
@@ -106,7 +106,7 @@ rec1Fld1`tab``space`123`space``|``space`12.3`tab`321`space``::``tab`rec1Fld5`LF`
 rec2Fld1`space``tab`456`space``|``space`45.6`tab`654`space``::``tab`rec2Fld5`LF`<br>
 rec3Fld1`tab``space`789`space``|``space`78.9`tab`987`space``::``tab`rec3Fld5`LF`
 >>>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT  TERMINATED BY SPACES
           ,field2 INT   TERMINATED BY ' | '
@@ -123,7 +123,7 @@ rec3Fld1`tab``space`-1`tab``space`NULL`LF`
 >>
 1) Single value conversion
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT
           ,field2 INT   CONVERT 'NA' TO '0'
@@ -132,7 +132,7 @@ rec3Fld1`tab``space`-1`tab``space`NULL`LF`
 >>
 2) Multi-value conversion.
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT
           ,field2 INT   CONVERT 'NA' TO '0' CONVERT '-1' TO '0'
@@ -142,7 +142,7 @@ E) Value decoding.  Percent and Entity decoding.
 >>
 rec1Fld1`tab`%7CE%3D%7B%5B`tab`&amp;nbsp; &amp;quot; &amp;apos; &amp;amp; &amp;lt; &amp;gt;`LF`<br>
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT
           ,field2 TEXT  ENCODING PERCENT
@@ -157,7 +157,7 @@ E.1) Fixed position record.
 ab_123_e_4.5`LF`<br>
 gh_678_k_9.0`LF`
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT  POSITION(1:3)
           ,field2 INT   POSITION(4:6)
@@ -173,7 +173,7 @@ rec2Fld1`tab`&lt;rec2`tab`Fld3&gt;`tab`"rec2`tab`Fld3"`LF`<br>
 >>
 F.1) Data enclosed and contain field delimiter that is not intended to be interpreted as a field delimiter.
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT
           ,field2 TEXT  ENCLOSED BY '<' AND '>'
@@ -182,7 +182,7 @@ F.1) Data enclosed and contain field delimiter that is not intended to be interp
 >>
 F.2) Ignore fields in the file.  These fields will not be available to be queried implicit or explicit.
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT
           ,field2 TEXT  IGNORE
@@ -191,7 +191,7 @@ F.2) Ignore fields in the file.  These fields will not be available to be querie
 >>
 F.3) Hide fields in the file.  These fields will not be available to be queried implicit but is available explicitly.
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
           ,field1 TEXT
           ,field2 TEXT  HIDDEN
@@ -210,7 +210,7 @@ rec3Col1`tab`rec2Col2`tab`rec3Col3`LF`
 >>
 Each file contain 2 header lines that need to be skipped.
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'  HEADER 2 PERFILE
           ,field1
           ,field2
@@ -219,7 +219,7 @@ Each file contain 2 header lines that need to be skipped.
 >>
 The first file contain 2 header lines that need to be skipped for the entire data set.
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'  HEADER 2 DATASET
           ,field1
           ,field2
@@ -234,7 +234,7 @@ rec3Col1`tab`rec2Col2`tab`rec3Col3`LF`
 >>
 Each file contain 2 data lines that need to be skipped.
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'  SKIP 2 PERFILE
           ,field1
           ,field2
@@ -243,7 +243,7 @@ Each file contain 2 data lines that need to be skipped.
 >>
 The first file contain 2 data lines that need to be skipped for the entire data set.
 >>
-    CREATE VIRTUAL TABLE myVirtualTable USING textfilereader.so (
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'  SKIP 2 DATASET
           ,field1
           ,field2
