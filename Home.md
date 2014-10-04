@@ -14,14 +14,7 @@ This is just another tool for your tool chest.  Use it where it fits but it is b
 
 ###How is it done?###
 SQLite provide the SQL engine to execute your query.  You can download it from [[here|http://sqlite.org/download.html]].  This project provide the low level parser for your text data via an [[extension module|http://sqlite.org/loadext.html]] that SQLite calls to get rows for its query engine.
-```
-$ gcc --version
-Configured with: --prefix=/Library/Developer/CommandLineTools/usr --with-gxx-include-dir=/usr/include/c++/4.2.1
-Apple LLVM version 6.0 (clang-600.0.51) (based on LLVM 3.5svn)
-Target: x86_64-apple-darwin13.2.0
-Thread model: posix
-$
-```
+
 ###How do you install it?###
 There is **nothing** to install.  Either you download a pre-compiled binary or build from the source code and place it in directory you have access to.  You also need access to the SQLite folder for its header files or the its executable interactive shell.
 
