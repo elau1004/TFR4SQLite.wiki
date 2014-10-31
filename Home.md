@@ -99,7 +99,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
         * Big and Little endian.
             * Byte Order Marker (BOM)
         * EBCDIC
-* Learn and convert to use the [[lemon parser|http://www.hwaci.com/sw/lemon/]].
+* Learn and convert to use the [[lemon parser|http://www.hwaci.com/sw/lemon/]].  Need to replace my home grown  parser.
 * Statistical libraries.
     * Port [[MADlib|http://madlib.net]] or [[equivalent|https://code.google.com/p/blis/]] over.
 * Implement other readers.
@@ -111,4 +111,4 @@ The following are some ideas.  They may or may not be a continuation of this pro
         * [[FastFlow|http://calvados.di.unipi.it/dokuwiki/doku.php?id=ffnamespace:about]]
 
 ###Who do I credit?###
-I want to thank the SQLite team lead by Dr. Richard Hipp for developing and maintaining a wonderful tool for our industry.  I want to thank Jay A. Kreibich author of the book "[[Using SQLite|http://www.amazon.com/Using-SQLite-Jay-A-Kreibich/dp/0596521189]]" that provided me the guidance to write this external module having not touch the C language in 25 years.  I want to thank my past and present professional colleagues that inspired me to take on this endeavor.  Not to forget my family that absorb all my domestic duties to free up time for me to write and debug code.  Love those memory leaks. :sweat_smile:
+I want to thank the SQLite team lead by Dr. Richard Hipp for developing and maintaining a wonderful tool for our industry.  I want to thank Jay A. Kreibich author of the book "[[Using SQLite|http://www.amazon.com/Using-SQLite-Jay-A-Kreibich/dp/0596521189]]" that provided me the guidance to write this external module having not touch the C language in more than 25 years.  I want to thank my past and present professional colleagues that inspired me to take on this endeavor.  Not to forget my family that absorbed all my domestic duties to free up time for me to write and debug code.  Love those memory leaks. :sweat_smile:
