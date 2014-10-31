@@ -91,7 +91,7 @@ sqlite3 -init sqlite3.init
 ###What is left to do?###
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
 * More enhancements.
-    * If a header is provided in the first line of the data file, it can be used to default the column names
+    * Support variable position key/value fields.  Think URLs query string.
     * Directly read a compressed file.  The following are the formats being consider:
         * lz4, gz, bz2, lzo
     * Better handle text other than ASCII.
@@ -99,6 +99,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
         * Big and Little endian.
             * Byte Order Marker (BOM)
         * EBCDIC
+    * If a header is provided in the first line of the data file, it can be used to default the column names
 * Learn and convert to use the [[lemon parser|http://www.hwaci.com/sw/lemon/]].  Need to replace my home grown  parser.
 * Statistical libraries.
     * Port [[MADlib|http://madlib.net]] or [[equivalent|https://code.google.com/p/blis/]] over.
