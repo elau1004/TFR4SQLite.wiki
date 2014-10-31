@@ -102,6 +102,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
 * Learn and convert to use the [[lemon parser|http://www.hwaci.com/sw/lemon/]].  Need to replace my home grown  parser.
 * Statistical libraries.
     * Port [[MADlib|http://madlib.net]] or [[equivalent|https://code.google.com/p/blis/]] over.
+    * [[Distinct estimation|http://en.wikipedia.org/wiki/HyperLogLog]]
 * Implement other readers.
     * ODBC reader.
     * AVRO reader.
