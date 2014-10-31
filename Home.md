@@ -93,7 +93,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
 * More enhancements.
     * If a header is provided in the first line of the data file, it can be used to default the column names
     * Directly read a compressed file.  The following are the formats being consider:
-        * gz, bz2, lzo
+        * lz4, gz, bz2, lzo
     * Better handle text other than ASCII.
         * UTF8, UTF16, UTF32
         * Big and Little endian.
