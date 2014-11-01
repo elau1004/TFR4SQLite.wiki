@@ -60,22 +60,44 @@ sqlite> .load  tfr.dll
 sqlite> CREATE VIRTUAL TABLE  myVirtualTable  USING  tfr (
 ```
 
+###What else is there?###
+There are 7 hidden pseudo columns provided by this module, that use can use in your SQL query, defined as follows:
+
+|Column   |Type|Comment|
+|:--------|:---|:------|
+|RecNum_  |INT |Unique Record number within the file.|
+|RecSize_ |INT |Raw record size in buffer.|
+|FileSize_|INT |File size.|
+|FileDate_|TEXT|File creation timestamp.|
+|FileName_|TEXT|File name.|
+|FileDir_ |TEXT|File directory.|
+|HostName_|TEXT|Host server.|
+
+The following is an example:
+```sql
+SELECT    FileName_ ,COUNT(1) RecCount
+FROM      MyVirtualTFRTable
+GROUP  BY FileName_
+;
+```
+
 ###Where are the examples?###
 They are over [[here|Examples]].
 
 ###Is there a catalog?###
-These tables you will be creating are virtual.  If you start up SQLite as an in-memory database there is no where to store your table definition.  However, you can use an "init" file to save your definition just like a catalog.  The following is the "init" file using SQLite [[special shell command|http://www.sqlite.org/cli.html]]:
+These tables you will be creating are virtual.  If you start up SQLite as an in-memory database there is no where to store your table definition.  However, you can use an init file (`myTFR.init`) to save your definition just like a catalog.  The following is the "init" file using SQLite [[special shell command|http://www.sqlite.org/cli.html]]:
 ```
 .explain    OFF
 .header     ON
 .mode       column
 .nullvalue "(null)"
 .separator " | "
+.timer      ON
 
-.load    tfr.dll
+.load  tfr.dll
 
 .print
-.print  'Defining myVirtualTable table ...'
+.print 'Defining myVirtualTable table ...'
 CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
       'path/to/your/file_*.txt'
       ,field1
@@ -85,10 +107,10 @@ CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
 ```
 You would start your session using the "-init" option as follows:
 ```
-sqlite3 -init sqlite3.init
+sqlite3 -init myTFR.init
 ```
 
-###What is left to do?###
+###What is there left to do?###
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
 * More enhancements.
     * Support variable position key/value fields.  Think URLs query string.
@@ -111,6 +133,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
 * Distributed processing.
     * Each processing node shall work on its own local data and send the results back to the queries client to amalgamate.
         * [[FastFlow|http://calvados.di.unipi.it/dokuwiki/doku.php?id=ffnamespace:about]]
+        * [[OpenMP|http://openmp.org/wp/]]
 
 ###Who do I credit?###
 I want to thank the SQLite team lead by Dr. Richard Hipp for developing and maintaining a wonderful tool for our industry.  I want to thank Jay A. Kreibich author of the book "[[Using SQLite|http://www.amazon.com/Using-SQLite-Jay-A-Kreibich/dp/0596521189]]" that provided me the guidance to write this external module having not touch the C language in more than 25 years.  I want to thank my past and present professional colleagues that inspired me to take on this endeavor.  Not to forget my family that absorbed all my domestic duties to free up time for me to write and debug code.  Love those memory leaks. :sweat_smile:
