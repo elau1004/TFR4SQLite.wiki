@@ -133,7 +133,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
 * Distributed processing.
     * Each processing node shall work on its own local data and send the results back to the queries client to amalgamate.
         * [[FastFlow|http://calvados.di.unipi.it/dokuwiki/doku.php?id=ffnamespace:about]]
-        * [[OpenMP|http://openmp.org/wp/]]
+        * [[OpenMPI|http://www.open-mpi.org/]] + [[OpenMP|http://openmp.org/wp/]]
 
 ###Who do I credit?###
 I want to thank the SQLite team lead by Dr. Richard Hipp for developing and maintaining a wonderful tool for our industry.  I want to thank Jay A. Kreibich author of the book "[[Using SQLite|http://www.amazon.com/Using-SQLite-Jay-A-Kreibich/dp/0596521189]]" that provided me the guidance to write this external module having not touch the C language in more than 25 years.  I want to thank my past and present professional colleagues that inspired me to take on this endeavor.  Not to forget my family that absorbed all my domestic duties to free up time for me to write and debug code.  Love those memory leaks. :sweat_smile:
