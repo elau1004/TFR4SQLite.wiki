@@ -16,7 +16,7 @@ This is just another tool for your tool chest.  Use it where it fits but it is b
 SQLite provide the SQL engine to execute your query.  You can download it from [[here|http://sqlite.org/download.html]].  This project provide the low level parser for your text data via an [[extension module|http://sqlite.org/loadext.html]] that SQLite calls to get rows for its query engine.
 
 ###How do you install it?###
-There is **nothing** to install.  Either you download a pre-compiled binary or build from the source code and place it in directory you have access to.  You also need access to the SQLite folder for its header files or the its executable interactive shell.
+There is **nothing** to install.  Either you download a pre-compiled binary or build from the source code and place it in directory you have access to.  Set your environment variable `LD_LIBRARY_PATH` to include this directory . You also need access to the SQLite folder for its header files or the its executable interactive shell.
 
 Click of the **MD5** link below to download the compiled extension module for your platform.  This module is developed under MinGW and GCC version 4.8.1.  Other combination of environment and compiler version have yet to be tested.
 
