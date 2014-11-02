@@ -28,7 +28,7 @@ An important SQLite concept called "type affinity" which is documented [[here|ht
           ,field3 TERMINATED BY '\n'
     ); 
 >>>
-3) Field data type are specified for formality.
+3) Field data type are specified for formality.  **You should be explicit to convey your intention.**
 >>>
     CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
@@ -206,7 +206,7 @@ G.1) Skip 2 header lines.
 ~~HDR2Col1`tab`HDR2Col2`tab`HDR2Col3`LF`~~<br>
 rec1Col1`tab`rec1Col2`tab`rec1Col3`LF`<br>
 rec2Col1`tab`rec2Col2`tab`rec2Col3`LF`<br>
-rec3Col1`tab`rec2Col2`tab`rec3Col3`LF`
+rec3Col1`tab`rec3Col2`tab`rec3Col3`LF`
 >>
 Each file contain 2 header lines that need to be skipped.
 >>
@@ -230,7 +230,7 @@ G.2) Skip 2 data lines.
 >>
 ~~rec1Col1`tab`rec1Col2`tab`rec1Col3`LF`~~<br>
 ~~rec2Col1`tab`rec2Col2`tab`rec2Col3`LF`~~<br>
-rec3Col1`tab`rec2Col2`tab`rec3Col3`LF`
+rec3Col1`tab`rec3Col2`tab`rec3Col3`LF`
 >>
 Each file contain 2 data lines that need to be skipped.
 >>
@@ -249,3 +249,76 @@ The first file contain 2 data lines that need to be skipped for the entire data 
           ,field2
           ,field3
     ); 
+>
+G.3) Skiiping combination.  Headers are skipped first before data records.
+>>
+The entire data set contain 1 header line and 2 data lines to be skipped.
+>>>
+**~~FILE1HDR1COL1`tab`FILE1HDR1COL2`tab`FILE1HDR1COL3`LF`~~**<br>
+~~file1rec1Col1`tab`file1rec1Col2`tab`file1rec1Col3`LF`~~<br>
+>>>
+~~file2rec1Col1`tab`file2rec1Col2`tab`file2rec1Col3`LF`~~<br>
+file2rec2Col1`tab`file2rec2Col2`tab`file2rec2Col3`LF`<br>
+file2rec3Col1`tab`file2rec3Col2`tab`file2rec3Col3`LF`
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
+          'path/to/your/file_*.txt'  HEADER 1 DATASET SKIP 2 DATASET
+          ,field1
+          ,field2
+          ,field3
+    ); 
+>
+>>
+The entire data set contain 1 header line and each file contain 2 data lines to be skipped.
+>>>
+**~~FILE1HDR1COL1`tab`FILE1HDR1COL2`tab`FILE1HDR1COL3`LF`~~**<br>
+~~file1rec1Col1`tab`file1rec1Col2`tab`file1rec1Col3`LF`~~<br>
+>>>
+~~file2rec1Col1`tab`file2rec1Col2`tab`file2rec1Col3`LF`~~<br>
+~~file2rec2Col1`tab`file2rec2Col2`tab`file2rec2Col3`LF`~~<br>
+file2rec3Col1`tab`file2rec3Col2`tab`file2rec3Col3`LF`
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
+          'path/to/your/file_*.txt'  HEADER 1 DATASET SKIP 2 PERFILE
+          ,field1
+          ,field2
+          ,field3
+    ); 
+>
+>>
+Each file contain 1 header line and 2 data lines to be skipped.
+>>>
+**~~FILE1HDR1COL1`tab`FILE1HDR1COL2`tab`FILE1HDR1COL3`LF`~~**<br>
+~~file1rec1Col1`tab`file1rec1Col2`tab`file1rec1Col3`LF`~~<br>
+>>>
+**~~FILE2HDR1COL1`tab`FILE2HDR1COL2`tab`FILE2HDR1COL3`LF`~~**<br>
+~~file2rec1Col1`tab`file2rec1Col2`tab`file2rec1Col3`LF`~~<br>
+~~file2rec2Col1`tab`file2rec2Col2`tab`file2rec2Col3`LF`~~<br>
+file2rec3Col1`tab`file2rec3Col2`tab`file2rec3Col3`LF`
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
+          'path/to/your/file_*.txt'  HEADER 1 PERFILE SKIP 2 PERFILE
+          ,field1
+          ,field2
+          ,field3
+    ); 
+>
+>>
+Each file contain 1 header line and 2 data lines to be skipped for the entire dataset.
+>>>
+**~~FILE1HDR1COL1`tab`FILE1HDR1COL2`tab`FILE1HDR1COL3`LF`~~**<br>
+~~file1rec1Col1`tab`file1rec1Col2`tab`file1rec1Col3`LF`~~<br>
+>>>
+**~~FILE2HDR1COL1`tab`FILE2HDR1COL2`tab`FILE2HDR1COL3`LF`~~**<br>
+~~file2rec1Col1`tab`file2rec1Col2`tab`file2rec1Col3`LF`~~<br>
+file2rec2Col1`tab`file2rec2Col2`tab`file2rec2Col3`LF`<br>
+file2rec3Col1`tab`file2rec3Col2`tab`file2rec3Col3`LF`
+>>
+    CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
+          'path/to/your/file_*.txt'  HEADER 1 PERFILE SKIP 2 DATASET
+          ,field1
+          ,field2
+          ,field3
+    ); 
+>
+
