@@ -7,7 +7,7 @@ rec1Fld1`tab``space`rec1Fld2`space``tab`rec1Fld3`LF`<br>
 rec2Fld1`space``tab`rec2Fld2`tab``space`rec2Fld3`LF`<br>
 rec3Fld1`tab``tab`rec3Fld2`space``space`rec3Fld3`LF`
 >>>
-1) Minimum column specification.  Fields are separated by whitespace and record terminated by line feed. Columns are defaulted to `TEXT` data type.
+1) Minimum column specification.  Fields are separated by whitespace and record terminated by line feed. All columns are defaulted to `TEXT` data type.
 >>>
     CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
