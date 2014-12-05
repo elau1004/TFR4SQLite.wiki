@@ -1,7 +1,9 @@
 ##Welcome to the Text File Reader for SQLite##
 
 ###What does it do?###
-It is a plugin module that enables SQLite as a standalone utility to query structured text files using its own SQL engine.  I considered structured text as format that you can definitively specify its format via a set of parsing rule.  It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match file that are of interest to you.  You can specify complex parsing instruction beyond just tabs and line feed. Some use cases are over [[here|Examples]].
+It is a plugin module that enables SQLite as a standalone utility to query structured text files using its own SQL engine.  I considered structured text as format that you can definitively specify its format via a set of parsing rule.  It is the intent of this project to provide the flexibility to specify complex parsing rules which I drew import tools from the 3 big vendors.
+
+It can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match file that are of interest to you.  You can specify complex parsing instruction beyond just tabs and line feed. Some use cases are over [[here|Examples]].
 
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too but without the heavy infra-structure requirement of a traditional RDMS or Hadoop?
 
