@@ -107,9 +107,9 @@ CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
       ,field3
 );
 ```
-You would start your session using the "-init" option as follows:
+You would start your session from the command line prompt by using the "-init" option as follows:
 ```
-sqlite3 -init myTFR.init
+$ sqlite3 -init myTFR.init
 ```
 
 ###What is there left to do?###
