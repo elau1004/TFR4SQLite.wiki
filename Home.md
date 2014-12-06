@@ -63,7 +63,7 @@ sqlite> CREATE VIRTUAL TABLE  myVirtualTable  USING  tfr (
 ```
 
 ###What else is there?###
-There are 7 hidden pseudo columns provided by this module, that use can use in your SQL query, defined as follows:
+In addition to the [[ROWID|https://www.sqlite.org/lang_createtable.html#rowid]] pseudo column provided by SQLite, there are 7 hidden pseudo columns provided by this module, that use can use in your SQL query, defined as follows:
 
 |Column   |Type|Comment|
 |:--------|:---|:------|
