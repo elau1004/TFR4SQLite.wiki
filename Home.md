@@ -25,7 +25,7 @@ Click of the **MD5** link below to download the compiled extension module for yo
 | SQLite  | Windows 7 32-bit                   | Windows 7 64-bit |
 | :------ | :--------------------------------- | :--------------- |
 | 3.8.4.3 | [tfr32.dll](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr32.dll) | |
-| 3.8.6.0 | [tfr32.dll](https://elau1004.github.io/TFR4SQLite/src/build/3080600/tfr32.dll) | |
+| 3.8.6.0 | [cdf2952c0bb01603c3b6edaf1e4eddd1](https://elau1004.github.io/TFR4SQLite/src/build/3080600/tfr32.dll) | |
 | 3.8.7.4 | [tfr32.dll](https://elau1004.github.io/TFR4SQLite/src/build/3080704/tfr32.dll)| |
      
 If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The SQLite download page is [[here|http://www.sqlite.org/download.html]].
