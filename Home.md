@@ -22,10 +22,11 @@ There is **nothing** to install.  Either you download a pre-compiled binary or b
 
 Click of the **MD5** link below to download the compiled extension module for your platform.  This module is developed under MinGW and GCC version 4.8.1.  Other combination of environment and compiler version have yet to be tested.
 
-| SQLite  | Windows 7 32-bit                   | Windows 7 64-bit | Mac OS 64-bit |
-| :------ | :--------------------------------- | :--------------- | :------------ |
-| 3.8.4.3 | [45c4cd51b1e50eba610cc9f7dfe14e69](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr32.dll) | | TBD |
-| 3.8.6.0 | [6210e8d9b0f06752d6e78fb7a3b530fd](https://elau1004.github.io/TFR4SQLite/src/build/3080600/tfr32.dll) | | TBD |
+| SQLite  | Windows 7 32-bit                   | Windows 7 64-bit |
+| :------ | :--------------------------------- | :--------------- |
+| 3.8.4.3 | [45c4cd51b1e50eba610cc9f7dfe14e69](https://elau1004.github.io/TFR4SQLite/src/build/3080403/tfr32.dll) | |
+| 3.8.6.0 | [6210e8d9b0f06752d6e78fb7a3b530fd](https://elau1004.github.io/TFR4SQLite/src/build/3080600/tfr32.dll) | |
+| 3.8.7.0 | | |
      
 If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The SQLite download page is [[here|http://www.sqlite.org/download.html]].
 The following was capture from my terminal:
@@ -34,7 +35,7 @@ $ ls -g
 -rw-r--r--@ 1 staff   120647 Apr  4 00:21 shell.c
 -rw-r--r--@ 1 staff  5175934 Apr  4 00:21 sqlite3.c
 -rw-r--r--@ 1 staff   355882 Apr  4 00:21 sqlite3.h
--rw-r--r--@ 1 staff    26110 Apr  4 00:21 sqlite3ext.h
+-rw-r--r--@ 1 staff    26110 Apr  4 00:21 sqlite3ex
 -rw-r--r--@ 1 staff   106500 May 31 10:43 tfr.c
 $
 $ gcc -O2 -DSQLITE_THREADSAFE=0 shell.c sqlite3.c -ldl
