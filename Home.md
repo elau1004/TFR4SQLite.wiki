@@ -131,6 +131,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
     * [[Distinct estimation|http://en.wikipedia.org/wiki/HyperLogLog]]
 * Implement other readers.
     * ODBC reader.
+    * Parquet reader.
     * AVRO reader.
     * JSON reader.
 * Distributed processing.
