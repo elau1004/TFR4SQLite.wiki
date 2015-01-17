@@ -322,3 +322,12 @@ file2rec3Col1`tab`file2rec3Col2`tab`file2rec3Col3`LF`
     ); 
 >
 
+##Extreme##
+Reading URL with its query string.
+>
+H.1) Query string are key/value pair seperated by the ampersand character.
+>>
+http://www.walmart.com/store/finder?location=oakand&distance=50<br>
+http://www.walmart.com/search/?query=roland%20jupiter&cat_id=1094765<br>
+https://www.walmart.com/reviews/seller/10?offerId=58C97E79DBD7419D842B692E471421DC<br>
+
