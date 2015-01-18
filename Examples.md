@@ -323,11 +323,13 @@ file2rec3Col1`tab`file2rec3Col2`tab`file2rec3Col3`LF`
 >
 
 ##Extreme##
+This is not available yet but stated here as my priority to work on this as time permits
+>
 Reading URL with its query string.
 >
-H.1) Query string are key/value pair seperated by the ampersand character.
->>
-http://www.walmart.com/store/finder?location=oakand&distance=50<br>
-http://www.walmart.com/search/?query=roland%20jupiter&cat_id=1094765<br>
-https://www.walmart.com/reviews/seller/10?offerId=58C97E79DBD7419D842B692E471421DC<br>
+H.1) Query string are key/value pair separated by the ampersand character.  Key/Value pairs are optional and may not exist.  Furthermore, their position in the string are not guarenteed.
+>>>
+`http://www.walmart.com/store/finder?location=oakland&distance=50`<br>
+`http://www.walmart.com/search/?query=roland%20jupiter&cat_id=1094765`<br>
+`https://www.walmart.com/reviews/seller/10?offerId=58C97E79DBD7419D`<br>
 
