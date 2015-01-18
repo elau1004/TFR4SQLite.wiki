@@ -327,9 +327,10 @@ This is not available yet but stated here as my priority to work on this as time
 >
 Reading URL with its query string.
 >
-H.1) Query string are key/value pair separated by the ampersand character.  Key/Value pairs are optional and may not exist.  Furthermore, their position in the string are not guarenteed.
+H.1) Query string are key/value pair separated by the ampersand character.  Key/Value pairs are optional and may not exist.  There is **no** guarantee of positional ordering.
 >>>
 `http://www.walmart.com/store/finder?location=oakland&distance=50`<br>
-`http://www.walmart.com/search/?query=roland%20jupiter&cat_id=1094765`<br>
 `https://www.walmart.com/reviews/seller/10?offerId=58C97E79DBD7419D`<br>
+`http://www.walmart.com/search/?query=roland%20jupiter&cat_id=1094765`<br>
+`http://www.walmart.com/browse/health/diet-nutrition/976760_1005859/?cat_id=976760_1005859&facet=form:Bars%7C%7Cbrand:ZonePerfect`<br>
 
