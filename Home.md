@@ -127,7 +127,7 @@ The following are some ideas.  They may or may not be a continuation of this pro
     * If a header is provided in the first line of the data file, it can be used to default the column names
 * Learn and convert to use the [[lemon parser|http://www.hwaci.com/sw/lemon/]].  Need to replace my home grown  parser.
 * Statistical libraries.
-    * Port [[MADlib|http://madlib.net]] or [[equivalent|https://code.google.com/p/blis/]] over.
+    * Port [[MADlib|http://madlib.net]] or [[Magma|http://icl.cs.utk.edu/projectsfiles/magma/doxygen/index.html]] or [[equivalent|https://code.google.com/p/blis/]] over.
     * [[Distinct estimation|http://en.wikipedia.org/wiki/HyperLogLog]]
 * Implement other readers.
     * ODBC reader.
