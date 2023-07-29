@@ -3,7 +3,7 @@
 ### What does it do?
 It is a plugin module that enables SQLite as a standalone utility to query structured text files using its own SQL engine.  I considered structured text as format that you can definitively specify its format via a set of parsing rule.  It is the intent of this project to provide the flexibility to specify complex parsing rules.
 
-Import data set can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match file that are of interest to you.  You can specify complex parsing instruction beyond just tabs and line feed. Some use cases are over [[here|Examples]].
+Import data set can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match file that are of interest to you.  You can specify complex parsing instruction beyond just tabs and line feed. Some use cases are over **[[here|Examples]]**.
 
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too but without the heavy infra-structure requirement of a traditional RDMS or Hadoop?
 
@@ -15,7 +15,7 @@ Today machine generated data is abundant as in the log files that are spewing ou
 This is just another tool for your tool chest.  Use it where it fits but it is by no mean a single tool to solve all problems.
 
 ### How is it done?
-SQLite provide the SQL engine to execute your query.  You can download it from [[here|http://sqlite.org/download.html]].  This project provide the low level parser for your text data via an [[extension module|http://sqlite.org/loadext.html]] that SQLite calls to get rows for its query engine.
+SQLite provide the SQL engine to execute your query.  You can download it from **[[here|http://sqlite.org/download.html]]**.  This project provide the low level parser for your text data via an [[extension module|http://sqlite.org/loadext.html]] that SQLite calls to get rows for its query engine.
 
 ### How do you install it?
 There is **nothing** to install.  Either you download a pre-compiled binary or build from the source code and place it in directory you have access to.  Set your environment variable `LD_LIBRARY_PATH` to include this directory . You also need access to the SQLite folder for its header files or the its executable interactive shell.
@@ -28,7 +28,7 @@ Click of the **MD5** link below to download the compiled extension module for yo
 | 3.8.6.0 | [cdf2952c0bb01603c3b6edaf1e4eddd1](https://elau1004.github.io/TFR4SQLite/src/build/3080600/tfr32.dll) | |
 | 3.8.7.4 | [6a819ddecf270865711df8357d98fbf7](https://elau1004.github.io/TFR4SQLite/src/build/3080704/tfr32.dll)| |
      
-If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The SQLite download page is [[here|http://www.sqlite.org/download.html]].
+If you want to build it from scratch, download the source code and make sure the correct tool-chain for your platform is available.  The SQLite download page is **[[here|http://www.sqlite.org/download.html]]**.
 The following was capture from my terminal:
 ```
 $ ls -g
@@ -45,10 +45,10 @@ $ gcc -O2 -shared -o tfr.dll  tfr.c
 ### How do you use it?
 The following are the general steps:
 
-1. Invoke SQLite from your command prompt.  See documentation [[here|http://www.sqlite.org/cli.html]].
-2. Load the extension module once.  See documentation [[here|http://www.sqlite.org/loadext.html]].
+1. Invoke SQLite from your command prompt.  See documentation **[[here|http://www.sqlite.org/cli.html]]**.
+2. Load the extension module once.  See documentation **[[here|http://www.sqlite.org/loadext.html]]**.
 3. Create a [[virtual table|http://www.sqlite.org/lang_createvtab.html]] using the loaded module.  The TFR module grammar is describe with ***[Railroad Diagram](https://elau1004.github.io/TFR4SQLite/doc/TFRRailRoadDiagram.pdf)***.
-4. Write a [[SQL query|http://sqlite.org/lang_select.html]] against the table created in step #3.  See documentation [[here|http://www.sqlite.org/lang_select.html]].
+4. Write a [[SQL query|http://sqlite.org/lang_select.html]] against the table created in step #3.  See documentation **[[here|http://www.sqlite.org/lang_select.html]]**.
 Since your text files have no indices, do not expect it to behave like an indexed table.
 
 The following was capture from my terminal:
