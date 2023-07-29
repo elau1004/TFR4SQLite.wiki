@@ -1,23 +1,23 @@
-##Welcome to the Text File Reader for SQLite##
+# Welcome to the Text File Reader for SQLite
 
-###What does it do?###
+### What does it do?
 It is a plugin module that enables SQLite as a standalone utility to query structured text files using its own SQL engine.  I considered structured text as format that you can definitively specify its format via a set of parsing rule.  It is the intent of this project to provide the flexibility to specify complex parsing rules.
 
 Import data set can be a single file or a bunch of files with the same structure in a sub-directory.  You can use wildcard characters like **`*`** and **`?`** to pattern match file that are of interest to you.  You can specify complex parsing instruction beyond just tabs and line feed. Some use cases are over [[here|Examples]].
 
 SQL is a widely use language to query data in databases.  Why not extend it to query data in text files too but without the heavy infra-structure requirement of a traditional RDMS or Hadoop?
 
-###What is it use for?###
+### What is it use for?
 Aggregation would be the most common use case.  You don't have any infrastructure ready/in-place or it is not economical to load up a database staging table to query the data.  It can be used as an alternate tool to validate the output generated using a different tool but consuming the same input data set. It can be a replacement for the default [[CSV import|https://sqlite.org/cli.html#csv]] utility to import complex delimited file.  [[INSERT INTO ... SELECT ...|http://www.sqlite.org/lang_insert.html]] construct can be used to load a local SQLite table.
 
 Today machine generated data is abundant as in the log files that are spewing out 24 by 7.  If the data files are not stored in an enabling platform like Hadoop, you may have to write custom programs or scripts to analyze your data on your local file system.  Why not express your query in SQL?
 
 This is just another tool for your tool chest.  Use it where it fits but it is by no mean a single tool to solve all problems.
 
-###How is it done?###
+### How is it done?
 SQLite provide the SQL engine to execute your query.  You can download it from [[here|http://sqlite.org/download.html]].  This project provide the low level parser for your text data via an [[extension module|http://sqlite.org/loadext.html]] that SQLite calls to get rows for its query engine.
 
-###How do you install it?###
+### How do you install it?
 There is **nothing** to install.  Either you download a pre-compiled binary or build from the source code and place it in directory you have access to.  Set your environment variable `LD_LIBRARY_PATH` to include this directory . You also need access to the SQLite folder for its header files or the its executable interactive shell.
 
 Click of the **MD5** link below to download the compiled extension module for your platform.  This module is developed under MinGW and GCC version 4.8.1.  Other combination of environment and compiler version have yet to be tested.
@@ -42,7 +42,7 @@ $ gcc -O2 -DSQLITE_THREADSAFE=0 shell.c sqlite3.c -ldl
 $ gcc -O2 -shared -o tfr.dll  tfr.c
 ```
 
-###How do you use it?###
+### How do you use it?
 The following are the general steps:
 
 1. Invoke SQLite from your command prompt.  See documentation [[here|http://www.sqlite.org/cli.html]].
@@ -63,7 +63,7 @@ sqlite> .load  tfr.dll
 sqlite> CREATE VIRTUAL TABLE  myVirtualTable  USING  tfr (
 ```
 
-###What else is there?###
+### What else is there?
 In addition to the [[ROWID|https://www.sqlite.org/lang_createtable.html#rowid]] pseudo column provided by SQLite, there are 7 hidden pseudo columns provided by this module, that you can use in your SQL query, defined as follows:
 
 |Column   |Type|Comment|
@@ -84,10 +84,10 @@ GROUP  BY FileName_
 ;
 ```
 
-###Where are the examples?###
+### Where are the examples?
 They are over [[here|Examples]].
 
-###Is there a catalog?###
+### Is there a catalog?
 These tables you will be creating are virtual.  If you start up SQLite as an in-memory database there is no where to store your table definition.  However, you can use an init file (`myTFR.init`) to save your definition just like a catalog.  The following is the "init" file using SQLite [[special shell command|http://www.sqlite.org/cli.html]]:
 ```
 .explain    OFF
@@ -113,7 +113,7 @@ You would start your session from the command line prompt by using the "-init" o
 $ sqlite3 -init myTFR.init
 ```
 
-###What is there left to do?###
+### What is there left to do?
 The following are some ideas.  They may or may not be a continuation of this project but a separate project by them self.
 * More enhancements.
     * Support variable position key/value fields.  Think URLs query string.
@@ -139,5 +139,5 @@ The following are some ideas.  They may or may not be a continuation of this pro
         * [[FastFlow|http://calvados.di.unipi.it/dokuwiki/doku.php?id=ffnamespace:about]]
         * [[OpenMPI|http://www.open-mpi.org/]] + [[OpenMP|http://openmp.org/wp/]]
 
-###Who do I credit?###
+### Who do I credit?
 I want to thank the SQLite team lead by Dr. Richard Hipp for developing and maintaining a wonderful tool for our industry.  I want to thank Jay A. Kreibich author of the book "[[Using SQLite|http://www.amazon.com/Using-SQLite-Jay-A-Kreibich/dp/0596521189]]" that provided me the guidance to write this external module having not touch the C language in more than 25 years.  Also, Michael Owen's [[example|http://www.drdobbs.com/article/print?articleId=202802959&siteSectionName=database]] found on the web.  I want to thank my past and present professional colleagues that inspired me to take on this endeavor.  Not to forget my family that absorbed all my domestic duties to free up time for me to write and debug code.  Love those memory leaks. :sweat_smile:
