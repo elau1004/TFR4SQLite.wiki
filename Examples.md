@@ -3,9 +3,9 @@ Contain **no** header line in the file.
 >
 A.1) White space delimited file.  White space is defined as the `space` or `tab` character.
 >>
-rec1Fld1`tab``space`rec1Fld2`space``tab`rec1Fld3`LF`<br>
-rec2Fld1`space``tab`rec2Fld2`tab``space`rec2Fld3`LF`<br>
-rec3Fld1`tab``tab`rec3Fld2`space``space`rec3Fld3`LF`
+rec1Fld1`tab` `space`rec1Fld2`space` `tab`rec1Fld3`LF`<br>
+rec2Fld1`space` `tab`rec2Fld2`tab` `space`rec2Fld3`LF`<br>
+rec3Fld1`tab` `tab`rec3Fld2`space` `space`rec3Fld3`LF`
 >>>
 1) Minimum column specification.  Fields are separated by whitespace and record terminated by line feed. All columns are defaulted to `TEXT` data type.
 >>>
@@ -72,11 +72,11 @@ rec3Fld1`|`rec3Fld2`|`rec3Fld3`LF`
           ,field3 TERMINATED BY '\n'
     ); 
 >
-B.3) Non White space delimited file.  Space-Pipe-Space `space``|``space` delimiter.
+B.3) Non White space delimited file.  Space-Pipe-Space `space` `|` `space` delimiter.
 >>
-rec1Fld1`space``|``space`rec1Fld2`space``|``space`rec1Fld3`LF`<br>
-rec2Fld1`space``|``space`rec2Fld2`space``|``space`rec2Fld3`LF`<br>
-rec3Fld1`space``|``space`rec3Fld2`space``|``space`rec3Fld3`LF`
+rec1Fld1`space` `|` `space`rec1Fld2`space` `|` `space`rec1Fld3`LF`<br>
+rec2Fld1`space` `|` `space`rec2Fld2`space` `|` `space`rec2Fld3`LF`<br>
+rec3Fld1`space` `|` `space`rec3Fld2`space` `|` `space`rec3Fld3`LF`
 >>>
     CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
@@ -87,9 +87,9 @@ rec3Fld1`space``|``space`rec3Fld2`space``|``space`rec3Fld3`LF`
 >
 C.1) Mix delimiters.
 >>
-rec1Fld1`tab``space`rec1Fld2`space``|``space`rec1Fld3`tab`rec1Fld4`space``::`rec1Fld5`LF`<br>
-rec2Fld1`space``tab`rec2Fld2`space``|``space`rec2Fld3`tab`rec2Fld4`space``::`rec2Fld5`LF`<br>
-rec3Fld1`tab``space`rec3Fld2`space``|``space`rec3Fld3`tab`rec3Fld4`space``::`rec3Fld5`LF`
+rec1Fld1`tab` `space`rec1Fld2`space` `|` `space`rec1Fld3`tab`rec1Fld4`space` `::`rec1Fld5`LF`<br>
+rec2Fld1`space` `tab`rec2Fld2`space` `|` `space`rec2Fld3`tab`rec2Fld4`space` `::`rec2Fld5`LF`<br>
+rec3Fld1`tab` `space`rec3Fld2`space` `|` `space`rec3Fld3`tab`rec3Fld4`space` `::`rec3Fld5`LF`
 >>>
     CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
@@ -102,9 +102,9 @@ rec3Fld1`tab``space`rec3Fld2`space``|``space`rec3Fld3`tab`rec3Fld4`space``::`rec
 >
 C.2) Mix delimiters and data types.
 >>
-rec1Fld1`tab``space`123`space``|``space`12.3`tab`321`space``::``tab`rec1Fld5`LF`<br>
-rec2Fld1`space``tab`456`space``|``space`45.6`tab`654`space``::``tab`rec2Fld5`LF`<br>
-rec3Fld1`tab``space`789`space``|``space`78.9`tab`987`space``::``tab`rec3Fld5`LF`
+rec1Fld1`tab` `space`123`space` `|` `space`12.3`tab`321`space` `::` `tab`rec1Fld5`LF`<br>
+rec2Fld1`space` `tab`456`space` `|` `space`45.6`tab`654`space` `::` `tab`rec2Fld5`LF`<br>
+rec3Fld1`tab` `space`789`space` `|` `space`78.9`tab`987`space` `::` `tab`rec3Fld5`LF`
 >>>
     CREATE VIRTUAL TABLE myVirtualTable USING tfr.dll (
           'path/to/your/file_*.txt'
@@ -117,9 +117,9 @@ rec3Fld1`tab``space`789`space``|``space`78.9`tab`987`space``::``tab`rec3Fld5`LF`
 >
 D) Value conversion.
 >>
-rec1Fld1`tab``space`123`tab``space`12.3`LF`<br>
-rec2Fld1`space``tab`NA`space``tab`NA`LF`<br>
-rec3Fld1`tab``space`-1`tab``space`NULL`LF`
+rec1Fld1`tab` `space`123`tab` `space`12.3`LF`<br>
+rec2Fld1`space` `tab`NA`space` `tab`NA`LF`<br>
+rec3Fld1`tab` `space`-1`tab` `space`NULL`LF`
 >>
 1) Single value conversion
 >>
