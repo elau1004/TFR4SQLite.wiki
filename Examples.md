@@ -1,4 +1,4 @@
-##Basic##
+## Basic
 Contain **no** header line in the file.
 >
 A.1) White space delimited file.  White space is defined as the `space` or `tab` character.
@@ -165,7 +165,7 @@ gh_678_k_9.0`LF`
     ); 
 
 
-##Advance##
+## Advance
 Contain **no** header line in the file.
 >>
 rec1Fld1`tab`&lt;rec1`tab`Fld3&gt;`tab`"rec1`tab`Fld3"`LF`<br>
@@ -322,7 +322,7 @@ file2rec3Col1`tab`file2rec3Col2`tab`file2rec3Col3`LF`
     ); 
 >
 
-##Extreme##
+## Extreme
 This is not available yet but stated here as my priority to work on this as time permits
 >
 Reading URL with its query string.
